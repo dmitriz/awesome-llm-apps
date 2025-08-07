@@ -37,7 +37,7 @@ class RAGPipeline:
             "authorization": f"Bearer {self.ragie_api_key}"
         }
         
-        response = requests.post(self.RAGIE_UPLOAD_URL, json=payload, headers=headers)
+        response = requests.post(self.RAGIE_UPLOAD_URL, json=payload, headers=headers, timeout=60)
         
         if not response.ok:
             raise Exception(f"Document upload failed: {response.status_code} {response.reason}")
@@ -63,8 +63,8 @@ class RAGPipeline:
         response = requests.post(
             self.RAGIE_RETRIEVAL_URL,
             headers=headers,
-            json=payload
-        )
+            json=payload, 
+        timeout=60)
         
         if not response.ok:
             raise Exception(f"Retrieval failed: {response.status_code} {response.reason}")

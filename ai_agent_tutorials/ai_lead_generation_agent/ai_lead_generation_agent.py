@@ -34,7 +34,7 @@ def search_for_urls(company_description: str, firecrawl_api_key: str, num_links:
         "location": "United States",
         "timeout": 60000,
     }
-    response = requests.post(url, json=payload, headers=headers)
+    response = requests.post(url, json=payload, headers=headers, timeout=60)
     if response.status_code == 200:
         data = response.json()
         if data.get("success"):
